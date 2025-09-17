@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>SignalR Demo!</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.js"></script>
+    <script>
+        const connection = new signalR
+            .HubConnectionBuilder()
+            .withUrl("https://localhost:7052/my-hub")
+            .withAutomaticReconnection()
+            //.configureLogging(signalR.LogLevel.err)
+            .build();
+
+async function start() {
+    try {
+        await connection.start();
+        console.log(" My SignalR Connected.");
+    } catch (err) {
+        console.log(err);
+        setTimeout(start, 5000);
+    }
+};
+
+connection.on("qwerty", (message)=>{
+    console.log("qwerty event", message);
+});
+
+connection.on("qwerty123", (message)=>{
+    console.log("123 event", message);
+});
+
+connection.onclose(async () => {
+    await start();
+});
+
+// Start the connection.
+start();
+    </script>
+</head>
+<body>
+
+</body>
+</html>
