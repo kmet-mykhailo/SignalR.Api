@@ -9,7 +9,7 @@
         const connection = new signalR
             .HubConnectionBuilder()
             .withUrl("https://localhost:7052/my-hub")
-            .withAutomaticReconnection()
+            //.withAutomaticReconnection()
             //.configureLogging(signalR.LogLevel.err)
             .build();
 
