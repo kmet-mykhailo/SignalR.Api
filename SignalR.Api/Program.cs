@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.SignalR;
 using SignalR.Api.Hubs;
 using SignalR.Api.Models;
@@ -41,5 +42,7 @@ app.MapPost("/broadcast", async (Message message, IHubContext<NotificationHub> c
     await context.Clients.All.SendAsync(message.MessageType, message);
 })
 .WithOpenApi();
+
+app.MapGet("/ping", () => Results.Ok("pong"));
 
 app.Run();
